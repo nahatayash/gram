@@ -1,5 +1,5 @@
-// Grammar Check — runs on chatgpt.com.
-// Only acts if the background marks this tab as an active grammar-check job.
+// gram — runs on chatgpt.com.
+// Only acts if the background marks this tab as an active gram job.
 // Flow: ?q= pre-fills the composer but doesn't submit → click the send button,
 // wait for the response to finish (copy button appears), click ChatGPT's own
 // copy button, then report back so the background can close the tab.

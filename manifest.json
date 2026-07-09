@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Grammar Check",
+  "name": "gram",
   "version": "1.0.0",
-  "description": "Grammar check selected text via ChatGPT temporary chat, with on-device AI fallback. Result lands in your clipboard.",
+  "description": "Fix selected text via ChatGPT temporary chat, with on-device AI fallback. Result lands in your clipboard.",
   "minimum_chrome_version": "138",
   "permissions": [
     "contextMenus",

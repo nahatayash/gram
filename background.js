@@ -1,10 +1,10 @@
-// Grammar Check — service worker.
+// gram — service worker.
 // Primary path: open a ChatGPT temporary chat with the prompt pre-filled via ?q=,
 // let content.js scrape the reply, copy it, then close the tab.
 // Fallback path: if ChatGPT fails (login wall, UI change, timeout), run the
 // on-device Prompt API (Gemini Nano) and leave the ChatGPT tab open for visibility.
 
-const MENU_ID = "grammar-check";
+const MENU_ID = "gram";
 const PROMPT_PREFIX =
   "Grammar check the following text. Make minimal changes and output only the corrected text, nothing else:\n\n";
 const JOB_TIMEOUT_ALARM = "gc-job-timeout";
@@ -13,7 +13,7 @@ const JOB_TIMEOUT_MINUTES = 1.5;
 chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.create({
     id: MENU_ID,
-    title: "Grammar check “%s”",
+    title: "gram “%s”",
     contexts: ["selection"],
   });
 });
@@ -54,7 +54,7 @@ async function handleMessage(msg, sender) {
       try {
         await copyViaOffscreen(msg.text);
       } catch (e) {
-        notify("Grammar check", "Got the correction but couldn't copy it. ChatGPT tab left open.");
+        notify("gram", "Got the correction but couldn't copy it. ChatGPT tab left open.");
         return {};
       }
     }
@@ -63,7 +63,7 @@ async function handleMessage(msg, sender) {
     } catch (e) {
       // Tab already closed by the user — fine.
     }
-    notify("Grammar check ✓", "Corrected text copied to clipboard.");
+    notify("gram ✓", "Corrected text copied to clipboard.");
     return {};
   }
 
@@ -97,12 +97,12 @@ async function runFallback(job, reason) {
     const corrected = await promptLocalModel(job.text);
     await copyViaOffscreen(corrected);
     notify(
-      "Grammar check ✓ (on-device fallback)",
+      "gram ✓ (on-device fallback)",
       "ChatGPT didn't respond, so the built-in AI corrected it. Copied to clipboard. ChatGPT tab left open."
     );
   } catch (e) {
     notify(
-      "Grammar check failed",
+      "gram failed",
       `${reason}. On-device AI also unavailable (${e.message}). ChatGPT tab left open.`
     );
   }

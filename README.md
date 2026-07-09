@@ -1,6 +1,6 @@
-# Grammar Check (Chrome Extension)
+# gram
 
-Select text anywhere → right-click → **Grammar check** → corrected text lands in your clipboard.
+Chrome extension. Select text anywhere → right-click → **gram** → corrected text lands in your clipboard.
 
 ## How it works
 
