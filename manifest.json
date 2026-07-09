@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Grammar Check",
+  "version": "1.0.0",
+  "description": "Grammar check selected text via ChatGPT temporary chat, with on-device AI fallback. Result lands in your clipboard.",
+  "minimum_chrome_version": "138",
+  "permissions": [
+    "contextMenus",
+    "tabs",
+    "notifications",
+    "offscreen",
+    "clipboardWrite",
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": ["https://chatgpt.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "128": "icon128.png"
+  }
+}
